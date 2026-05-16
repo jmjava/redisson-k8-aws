@@ -1,0 +1,75 @@
+aws:
+  region: us-east-1
+  account: "REPLACE_WITH_ACCOUNT_ID"
+
+network:
+  vpcCidr: "10.80.0.0/16"
+  privateHostedZoneName: "redis-demo.internal"
+  allowedRedisClientCidrs:
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+
+environments:
+  - name: dev-01
+    kubernetesVersion: "1.30"
+    nodeInstanceTypes:
+      - "t3.medium"
+    desiredNodes: 2
+    minNodes: 1
+    maxNodes: 4
+    redisInstances:
+      - name: redis-alpha
+        port: 6379
+        staticPrivateIp: "10.80.2.50"
+        nlbPrivateSubnetIndex: 0
+        storageGi: 8
+        memoryRequest: "256Mi"
+        memoryLimit: "512Mi"
+        cpuRequest: "100m"
+        cpuLimit: "500m"
+      - name: redis-beta
+        port: 6379
+        staticPrivateIp: "10.80.2.51"
+        nlbPrivateSubnetIndex: 0
+        storageGi: 8
+        memoryRequest: "256Mi"
+        memoryLimit: "512Mi"
+        cpuRequest: "100m"
+        cpuLimit: "500m"
+      - name: redis-gamma
+        port: 6379
+        staticPrivateIp: "10.80.2.52"
+        nlbPrivateSubnetIndex: 0
+        storageGi: 8
+        memoryRequest: "256Mi"
+        memoryLimit: "512Mi"
+        cpuRequest: "100m"
+        cpuLimit: "500m"
+
+  - name: dev-02
+    kubernetesVersion: "1.30"
+    nodeInstanceTypes:
+      - "t3.medium"
+    desiredNodes: 2
+    minNodes: 1
+    maxNodes: 4
+    redisInstances:
+      - name: redis-alpha
+        port: 6379
+        staticPrivateIp: "10.80.3.50"
+        nlbPrivateSubnetIndex: 1
+        storageGi: 8
+        memoryRequest: "256Mi"
+        memoryLimit: "512Mi"
+        cpuRequest: "100m"
+        cpuLimit: "500m"
+      - name: redis-beta
+        port: 6379
+        staticPrivateIp: "10.80.3.51"
+        nlbPrivateSubnetIndex: 1
+        storageGi: 8
+        memoryRequest: "256Mi"
+        memoryLimit: "512Mi"
+        cpuRequest: "100m"
+        cpuLimit: "500m"

@@ -1,0 +1,25 @@
+{
+  "name": "redis-eks-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "synth": "cdk synth",
+    "deploy:dev-01": "cdk deploy Dev01EksRedisStack",
+    "deploy:dev-02": "cdk deploy Dev02EksRedisStack",
+    "destroy:dev-01": "cdk destroy Dev01EksRedisStack",
+    "destroy:dev-02": "cdk destroy Dev02EksRedisStack"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.170.0",
+    "constructs": "^10.4.2",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@aws-cdk/lambda-layer-kubectl-v30": "^2.0.0",
+    "@types/node": "^22.10.0",
+    "aws-cdk": "^2.170.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.7.2"
+  }
+}
